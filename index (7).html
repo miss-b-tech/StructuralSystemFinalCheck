@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structure Rescue</title>
+<meta name="claude:search" content="Structure Rescue is a self-guided 7th grade engineering activity on structural systems. Students rebuild a red covered bridge in a snowy test bench, stay under a budget, solve five damaged-structure cases, report on their own build and pitch a new structure. Interactive worksheet, bridge simulator, sub day assignment.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#a82a24;--deep:#6f1714;--snow:#fff;--ink:#2a1513;--mute:#6b5452;--line:#dccfcd;--sky:#bfe0ee;--gold:#ffc933;--ok:#14694a;--oks:#dff3e8;--nos:#fde4df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.5 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800}h2{font-size:clamp(28px,4.4vw,38px);line-height:1.1;font-weight:800}h3{font-size:21px;line-height:1.2}
+.in{max-width:1080px;margin:auto;padding:0 max(16px,3vw)}.stack{display:grid;gap:18px}p{max-width:68ch}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+input,textarea,select{width:100%;font-size:17px;padding:10px 12px;border:2px solid #a58f8c;border-radius:8px;background:#fff}textarea{min-height:88px;resize:vertical}
+.btn{background:var(--gold);border:0;border-radius:8px;font-weight:700;padding:12px 22px;min-height:48px;color:var(--ink)}.btn.alt{background:#fff;border:2px solid var(--ink)}.btn:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--red);color:#fff;padding:26px 0}.top .in{display:grid;gap:14px 32px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:10px}.who label{font-size:15px;font-weight:500}.who input{color:var(--ink);border-color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}.nav .in{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding-block:8px}.nav a{color:#fff;flex:none;padding:8px 0;font-size:15px}.nav span{margin-left:auto;flex:none;font-weight:700;font-size:15px}
+@media(max-width:700px){.top .in{grid-template-columns:minmax(0,1fr)}}
+section{padding:40px 0;scroll-margin-top:48px}
+</style>
+<header class="top"><div class="in"><div class="stack" style="gap:8px"><h1>Structure Rescue</h1><p>The old covered bridge in Maple Hollow is falling apart. Rebuild it, solve five more cases, then design a structure of your own. Work through the four parts in order.</p></div>
+<div class="who"><label>First name, last initial<input id="name" autocomplete="off"></label><label>Period<input id="period" autocomplete="off"></label></div></div></header>
+<nav class="nav"><div class="in"><a href="#p1">1. Bridge</a><a href="#p2">2. Cases</a><a href="#p3">3. Your build</a><a href="#p4">4. Pitch</a><a href="#done">Turn in</a><span id="prog" aria-live="polite"></span></div></nav>
+
+<style>
+#p1{background:#eef6f9;padding-top:26px}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#fff;border-radius:14px;overflow:hidden}
+#scene{display:block;width:100%;height:auto;background:var(--sky)}
+.picks{padding:16px 18px;display:grid;gap:11px;align-content:start}.picks fieldset{border:0;padding:0;margin:0}.picks legend{font-weight:700;padding:0 0 4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg button{border:2px solid #a58f8c;background:#fff;border-radius:8px;padding:6px 4px;font-size:14px;line-height:1.2;min-height:56px}.seg button b{display:block}.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sum{display:flex;justify-content:space-between;gap:10px;font-weight:700}.over{color:#b3201a}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.res button{text-align:left;border:0;border-radius:10px;padding:12px;background:#f3eeed;font-size:15px;display:block;line-height:1.4}.res b{display:block;font-size:17px}.res .y{background:var(--oks)}.res .n{background:var(--nos)}.res button:disabled{cursor:default;color:var(--mute)}
+.say{font-weight:700;font-size:19px}
+@media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="p1"><div class="in stack"><h2>Part 1: Rebuild the bridge</h2>
+<p>Pick a foundation, decking, walls, and roof. Then run the tests. <b>Your goal: pass all four tests for $100 or less.</b> You can test as many times as you want. Failing is how you find the weak spot.</p>
+<div class="bench"><div><svg id="scene" viewBox="0 0 800 460" role="img" aria-label="Covered bridge over a brook in winter"></svg><div class="stack" style="padding:16px;gap:12px"><p class="say" id="say" aria-live="polite">The bridge is closed until it passes inspection.</p><div class="res" id="res"></div></div></div>
+<div class="picks"><div id="picks" class="stack" style="gap:11px"></div><div class="sum"><span id="cost"></span><span id="dead"></span></div><button class="btn" id="test">Run the tests</button></div></div>
+<p style="font-size:15px;color:var(--mute)">This is a simplified model. The prices and weights are made up. Real engineers calculate them.</p>
+<label><b>Choose one test your bridge failed. What broke, and what change fixed it?</b><textarea id="t_fix" data-t></textarea></label>
+<label><b>A thick concrete deck is very strong. Why can choosing it cause a problem for the foundation?</b><textarea id="t_dead" data-t></textarea></label>
+</div></section>
+
+<style>
+#p2{background:var(--deep);color:#fff}
+.case{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}.case svg{width:100%;height:auto;background:var(--sky);display:block}
+.cb{padding:20px;display:grid;gap:14px;align-content:start}.q{display:grid;gap:8px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border:2px solid #a58f8c;background:#fff;border-radius:8px;padding:8px 14px;min-height:44px;text-align:left;font-size:16px}.opts button:disabled{cursor:default;color:var(--mute)}.opts .r:disabled{background:var(--ok);border-color:var(--ok);color:#fff}.opts .w:disabled{background:var(--nos);border-color:#b3201a;color:var(--ink);text-decoration:line-through}.fb{font-size:16px;padding:8px 12px;border-radius:8px}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="p2"><div class="in stack"><h2>Part 2: Five rescue cases</h2><p>Read each case and find the problem. You get <b>one try</b> on each question, so read every choice first.</p><div id="cases" class="stack"></div></div></section>
+
+<section id="p3"><div class="in stack"><h2>Part 3: Report on your own build</h2><p>Think about the structure you built in class. If you were absent for the build, write about your best bridge from Part 1.</p>
+<label><b>What did you build, and where was its weakest spot? Name the part: foundation, decking, walls, or roof.</b><textarea id="t_weak" data-t></textarea></label>
+<label><b>What did you do to make it stronger? Did it work? How do you know?</b><textarea id="t_strong" data-t></textarea></label>
+<label><b>You get one more class to improve it. What one thing would you change next, and which force would that help with? (tension, compression, shear, or torsion)</b><textarea id="t_next" data-t></textarea></label></div></section>
+
+<section id="p4" style="background:#ffe9a6"><div class="in stack"><h2>Part 4: Pitch a new structure</h2><p>Maple Hollow has money for one new structure. Make yours the one they pick.</p>
+<label><b>What will you design?</b><select id="t_what" data-t><option value="">Choose one</option><option>A shelter for rescue dogs</option><option>A roof over an outdoor skate park</option><option>A stargazing tower</option><option>A bridge that lets wildlife cross a highway</option><option>My own idea (explain it below)</option></select></label>
+<label><b>What does it need to do, and who or what will use it?</b><textarea id="t_job" data-t></textarea></label>
+<label><b>Describe your foundation and decking. Why are they right for this job?</b><textarea id="t_low" data-t></textarea></label>
+<label><b>Describe your walls and roof. Why are they right for this job?</b><textarea id="t_high" data-t></textarea></label>
+<label><b>What is the toughest live load it will face? How does your design handle it?</b><textarea id="t_load" data-t></textarea></label>
+<label><b>Write the post that announces your structure and gets the town excited. Use at least two engineering words.</b><textarea id="t_post" data-t></textarea></label>
+<p><b>On paper:</b> sketch your structure. Label the four parts and draw arrows showing the load path down to the ground.</p></div></section>
+
+<style>#done{background:var(--red);color:#fff}#left{margin:0;padding-left:22px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#out{min-height:200px;color:var(--ink);font-size:15px}#sure{background:#fff;color:var(--ink);padding:14px;border-radius:10px}</style>
+<section id="done"><div class="in stack"><h2>Turn it in</h2><p id="score" style="font-size:22px;font-weight:700"></p><ul id="left"></ul>
+<p>Click <b>Copy my answers</b>, then paste them into the assignment in Google Classroom.</p>
+<div class="row"><button class="btn" id="copy">Copy my answers</button><button class="btn alt" id="dl" hidden>Download as a text file</button><button class="btn alt" id="reset">Start over</button></div>
+<p id="msg" aria-live="polite" style="font-weight:700"></p>
+<div id="sure" class="row" hidden><span>This erases all your work on this computer.</span><button class="btn" id="yes">Erase it</button><button class="btn alt" id="no">Keep my work</button></div>
+<textarea id="out" readonly hidden aria-label="Your answers"></textarea>
+<p><b>Finished early?</b> Go back to Part 1 and find the cheapest bridge that passes all four tests.</p></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='structure-rescue-v1';
+const PARTS={f:['Foundation',[['Shallow blocks',10,4],['Wide footings',25,7],['Deep piers',40,99]]],
+d:['Decking',[['Thin planks',10,1],['Planks on beams',20,2],['Thick concrete',35,4]]],
+w:['Walls',[['Posts only',5,1],['X-braces',20,2],['Solid plywood',30,3]]],
+r:['Roof',[['No roof',0,0],['Flat roof',10,2],['Steep roof',20,2]]]};
+const TESTS=['Crowd','Snowstorm','High wind','Spring thaw'];
+const CASES=[
+{t:'The saggy treehouse',s:'The floorboards stretch across a wide gap with nothing under the middle. When four kids sit down, the floor dips and creaks.',q:[
+['Which part needs rescuing?',['Roofing','Decking','Foundation','Walls'],1,'The floor is the decking. It holds up the live load, which is the kids.'],
+['The bottom side of a sagging board gets longer. Which force is that?',['Compression','Torsion','Shear','Tension'],3,'Stretching is tension. The top side is squeezed at the same time.'],
+['What is the best fix?',['Add a beam under the middle of the floor','Paint the boards with a tougher paint','Nail a second railing around the edge'],0,'A beam in the middle makes the gap shorter, so the boards bend much less.']]},
+{t:'The leaning bike shed',s:'The shed is made of square frames. After a windy week, the squares have turned into slanted diamond shapes.',q:[
+['Which part needs rescuing?',['Foundation','Roofing','Walls','Decking'],2,'The walls should keep the shed standing straight when wind pushes sideways.'],
+['The wind pushes the top sideways while the bottom stays put. Which force is that?',['Shear','Tension','Compression','Torsion'],0,'The top slides past the bottom. That is shear.'],
+['What is the best fix?',['Put a heavier roof on top','Add diagonal braces to the walls','Make the door wider'],1,'A diagonal turns each square into triangles. A triangle can’t change shape unless a side bends or breaks.']]},
+{t:'The sinking snack stand',s:'The stand sits on four skinny posts in soft, muddy ground. One corner has dropped six inches.',q:[
+['Which part needs rescuing?',['Walls','Decking','Roofing','Foundation'],3,'The foundation passes the load into the ground. Here the ground can’t hold it.'],
+['The posts are squeezed between the stand and the ground. Which force is that?',['Torsion','Compression','Tension','Shear'],1,'Squeezing is compression.'],
+['What is the best fix?',['Sharpen the bottoms of the posts','Add more snacks to balance the weight','Put wide concrete footings under the posts'],2,'Wide footings spread the weight over more ground, like snowshoes do on snow.']]},
+{t:'The crushed gazebo',s:'Two feet of wet snow piled up on a flat roof. Overnight, the middle caved in.',q:[
+['Which part needs rescuing first?',['Roofing','Walls','Foundation','Decking'],0,'The roof caved in because it had to hold all that snow.'],
+['What kind of load is the snow?',['Dead load','Live load'],1,'Snow comes and goes, so it is a live load. The roof’s own weight is the dead load.'],
+['What is the best fix?',['A flat roof painted white','A thinner flat roof that weighs less','A steep roof held up by strong rafters'],2,'Snow slides off a steep roof, and the rafters carry what is left down to the walls.']]},
+{t:'The twisting footbridge',s:'This long, skinny footbridge has no sides. In strong wind, its left edge goes up while its right edge goes down, then they switch.',q:[
+['Which part is moving in a dangerous way?',['Roofing','Foundation','Decking','Walls'],2,'The deck is the walking surface, and it is twisting along its length.'],
+['Which force is acting on it?',['Tension','Shear','Compression','Torsion'],3,'Twisting is torsion.'],
+['What is the best fix?',['Add stiff trusses along both sides of the deck','Make the deck longer and thinner','Hang flags on the edges'],0,'Deep, stiff trusses help the deck resist bending and twisting. Engineers added stiffening trusses when they rebuilt the Tacoma Narrows Bridge.']]}];
+const TX=[['t_fix','What broke and what fixed it'],['t_dead','Concrete deck and the foundation'],['t_weak','My build and its weak spot'],['t_strong','How I made it stronger'],['t_next','My next change and the force'],['t_what','My new structure'],['t_job','What it does and who uses it'],['t_low','Foundation and decking'],['t_high','Walls and roof'],['t_load','Toughest live load'],['t_post','Announcement post']];
+const fresh=()=>({b:{f:0,d:0,w:0,r:1},runs:0,first:null,best:null,a:{},t:{},name:'',period:''});
+let S=fresh();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const opt=(k,b)=>PARTS[k][1][b[k]],cost=b=>['f','d','w','r'].reduce((n,k)=>n+opt(k,b)[1],0),dead=b=>opt('d',b)[2]+opt('w',b)[2]+opt('r',b)[2];
+const desc=b=>['f','d','w','r'].map(k=>opt(k,b)[0]).join(', ')+' ($'+cost(b)+')';
+function judge(b){const D=dead(b),F=opt('f',b);return[
+ b.d?[1,b.d==1?'The beams under the planks helped carry the people.':'The concrete hardly bent at all.']:[0,'The planks sagged. Their bottom side stretched (tension) until they cracked.'],
+ b.r==2?[1,'The snow slid off the steep roof.']:b.r?[0,'Heavy snow piled up on the flat roof until it caved in.']:[0,'With no roof, ice covered the deck and the wooden walls began to rot.'],
+ b.w?[1,b.w==1?'The X-braces make triangles, so the walls kept their shape.':'The solid sheets kept the walls from leaning.']:[0,'The wind pushed the walls sideways (shear) and they leaned over.'],
+ D<=F[2]?[1,'The foundation held the dead load, even in soft ground.']:[0,'The dead load is '+D+' tons. This foundation can hold '+F[2]+'. One end sank into the soft ground.']]}
+
+/* picture */
+function draw(b,stage,k){ // stage -1 = idle, k = 0..1 progress
+ const J=judge(b),bad=s=>stage==s&&!J[s][0]?k:0,sag=bad(0)*46,cave=b.r==1?bad(1)*52:0,lean=bad(2)*-20,sink=bad(3)*5;
+ let h='<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="'+(stage==2?'#8fa9b8':'#8cc7e0')+'"/><stop offset="1" stop-color="#eaf6fa"/></linearGradient></defs><rect width="800" height="460" fill="url(#sk)"/>';
+ h+='<path d="M0 215Q120 130 260 190T520 165T800 200V330H0Z" fill="#d9ebf1"/>';
+ for(const[x,y,s]of[[30,262,1.1],[92,275,.8],[720,262,1.15],[778,275,.8],[662,272,.6],[140,270,.55]])h+=`<g transform="translate(${x} ${y+30}) scale(${s})"><path d="M0-120L34-50H18L44 0H-44L-18-50H-34Z" fill="#2f6650"/><path d="M0-120L16-87Q0-78-16-87ZM-34-50L-22-74 0-60 22-74 34-50 10-56-10-46Z" fill="#fff"/></g>`;
+ h+='<path d="M0 300H205Q235 345 250 400H550Q565 345 595 300H800V460H0Z" fill="#8b6a55"/><path d="M0 345H225L250 400H550L575 345H800V460H0Z" fill="#6f5140"/>';
+ h+='<path d="M236 366Q400 358 564 366L548 412H252Z" fill="#3f8fb0"/><path d="M270 378q18-7 36 0t36 0M420 388q18-7 36 0t36 0" stroke="#cbe9f3" stroke-width="3" fill="none"/>';
+ h+=`<path d="M0 ${stage==3?297:290}Q100 284 205 297L212 312Q100 303 0 310ZM595 297Q700 284 800 ${stage==3?297:290}V310Q700 303 588 312Z" fill="#fff"/>`;
+ h+=`<g transform="rotate(${sink} 190 290)">`;
+ for(const x of[180,620])h+=b.f==0?`<rect x="${x-20}" y="284" width="40" height="20" fill="#b9b3ad"/><rect x="${x-20}" y="298" width="40" height="6" fill="#8f8883"/>`:b.f==1?`<rect x="${x-16}" y="284" width="32" height="40" fill="#b9b3ad"/><rect x="${x-48}" y="322" width="96" height="20" fill="#a39c96"/>`:`<rect x="${x-20}" y="284" width="40" height="160" fill="#b9b3ad"/><rect x="${x+8}" y="284" width="12" height="160" fill="#8f8883"/>`;
+ const T=[10,12,30][b.d],dc=['#b98a5a','#a67544','#c9c5c0'][b.d],top=272;
+ h+=`<path d="M145 ${top}H655V${top+T}H145Z" fill="${dc}" ${sag?'opacity="0"':''}/>`;
+ if(sag)h+=`<path d="M145 ${top}Q400 ${top+sag*2} 655 ${top}V${top+T}Q400 ${top+T+sag*2} 145 ${top+T}Z" fill="${dc}"/>`+(k>.8?`<path d="M398 ${top+sag+T}l-6-7 9-4-5-8" stroke="#3a1d10" stroke-width="4" fill="none"/>`:'');
+ if(b.d==1)h+=`<rect x="160" y="284" width="480" height="14" fill="#6d4526"/>`;
+ h+=`<g transform="translate(0 272) skewX(${lean}) translate(0 -272)">`;
+ if(b.w==2)h+='<rect x="165" y="160" width="470" height="112" fill="#a82a24"/>'+[...Array(15)].map((_,i)=>`<path d="M${195+i*30} 160V272" stroke="#7f1c18" stroke-width="2"/>`).join('')+[235,355,475].map(x=>`<rect x="${x}" y="186" width="60" height="34" fill="#4a0f0d"/>`).join('');
+ else{h+='<rect x="165" y="160" width="470" height="112" fill="#4a0f0d" opacity=".28"/>';if(b.w==1)h+=[0,1,2,3,4].map(i=>`<path d="M${170+i*92} 268L${262+i*92} 164M${170+i*92} 164L${262+i*92} 268" stroke="#c8433b" stroke-width="9"/>`).join('')}
+ h+=[0,1,2,3,4,5].map(i=>`<rect x="${164+i*92}" y="156" width="12" height="116" fill="#a82a24"/>`).join('')+'<rect x="160" y="154" width="480" height="10" fill="#a82a24"/>';
+ const pile=stage==1?k:.3;
+ if(b.r==2)h+='<path d="M140 158L185 78H615L660 158Z" fill="#5b4a47"/><path d="M140 158L146 147H654L660 158Z" fill="#3f3230"/>'+(stage==1?`<path d="M${185-k*30} ${78+k*55}L185 70H615L${615+k*30} ${78+k*55}Q400 ${92+k*50} ${185-k*30} ${78+k*55}Z" fill="#fff" opacity="${1-k*.6}"/><path d="M110 ${300-k*26}q25-14 50 0v10h-50zM640 ${300-k*26}q25-14 50 0v10h-50z" fill="#fff"/>`:'<path d="M185 78L192 66H608L615 78Q560 94 500 84T380 88T260 84Z" fill="#fff"/>');
+ if(b.r==1)h+=`<path d="M145 140L400 ${140+cave*1.5}L655 140V156L400 ${156+cave*1.5}L145 156Z" fill="#5b4a47"/><path d="M145 140Q200 ${140-42*pile} 300 ${138-34*pile+cave*.5}L400 ${140+cave*1.5-30*pile}L500 ${138-34*pile+cave*.5}Q600 ${140-42*pile} 655 140L400 ${140+cave*1.5}Z" fill="#fff"/>`;
+ h+='</g>';
+ if(b.r==0&&stage==1)h+=`<path d="M145 272Q270 ${272-50*k} 400 ${272-40*k}T655 272Z" fill="#fff"/>`;
+ if(stage==0)h+=[205,250,300,345,400,450,500,550,595].map((x,i)=>{const u=(x-145)/510,y=top+4*u*(1-u)*sag-1,c=['#ffc933','#2c6fa8','#2f6650','#e8e2dc'][i%4];return`<g transform="translate(${x-(1-k)*60} ${y})" opacity="${Math.min(1,k*2)}"><path d="M-6 0V-18M6 0V-18" stroke="#2a1513" stroke-width="6"/><rect x="-11" y="-48" width="22" height="32" rx="8" fill="${c}"/><circle cy="-58" r="10" fill="${['#8d5a3b','#f0c9a4','#c78d62'][i%3]}"/><path d="M-11-60a11 11 0 0 1 22 0z" fill="${i%2?'#a82a24':'#2a1513'}"/></g>`}).join('');
+ if(stage==3)h+=`<path d="M400 ${60}V${120}M380 100L400 124L420 100" stroke="#ffc933" stroke-width="10" fill="none"/>`;
+ h+='</g>';
+ if(stage==1)for(let i=0;i<60;i++)h+=`<circle cx="${(i*137)%800}" cy="${(i*71+k*260)%300}" r="${2+i%3}" fill="#fff"/>`;
+ if(stage==2)for(let i=0;i<6;i++)h+=`<path d="M${-260+k*330+(i%3)*250} ${70+i*36}h110q34 0 34-18t-20-16" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+ if(stage==3)h+='<ellipse cx="90" cy="318" rx="60" ry="7" fill="#3f8fb0"/><ellipse cx="712" cy="318" rx="60" ry="7" fill="#3f8fb0"/>';
+ const cap=stage<0?'':TESTS[stage]+(k>=1?(J[stage][0]?': passed':': failed'):' test');
+ if(cap)h+=`<rect x="16" y="16" width="${cap.length*12+28}" height="40" rx="8" fill="#2a1513"/><text x="30" y="43" fill="#fff" font-family="Rubik,sans-serif" font-size="21" font-weight="700">${cap}</text>`;
+ $('scene').innerHTML=h}
+
+let shown=null,busy=0;
+function bench(){
+ $('picks').innerHTML=Object.entries(PARTS).map(([k,[n,o]])=>`<fieldset><legend>${n}</legend><div class="seg">${o.map((x,i)=>`<button type="button" id="o_${k}${i}" data-k="${k}" data-i="${i}" aria-pressed="${S.b[k]==i}"><b>${x[0]}</b>$${x[1]}</button>`).join('')}</div></fieldset>`).join('');sums()}
+function sums(){const c=cost(S.b);$('cost').textContent='Cost: $'+c+' of $100';$('cost').className=c>100?'over':'';$('dead').textContent='Dead load: '+dead(S.b)+' tons'}
+function results(n){const J=judge(S.b);$('res').innerHTML=TESTS.map((t,i)=>i<n?`<button type="button" id="r${i}" data-r="${i}" class="${J[i][0]?'y':'n'}"><b>${t}: ${J[i][0]?'passed':'failed'}</b>${J[i][1]}</button>`:`<button type="button" id="r${i}" disabled><b>${t}</b>${['Thirty people cross at once.','Two feet of wet snow falls.','Strong wind hits from the side.','The ground turns soft and muddy.'][i]}</button>`).join('')}
+$('picks').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;S.b[b.dataset.k]=+b.dataset.i;save();document.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x=>x.setAttribute('aria-pressed',x==b));sums();results(0);draw(S.b,-1,0);$('say').textContent='Design changed. Run the tests to see if it holds.'};
+$('res').onclick=e=>{const b=e.target.closest('[data-r]');if(b&&!busy)draw(S.b,+b.dataset.r,1)};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play=i=>new Promise(ok=>{if(still){draw(S.b,i,1);return setTimeout(ok,700)}const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1100));draw(S.b,i,k);k<1?requestAnimationFrame(f):setTimeout(ok,550)})(t0)});
+$('test').onclick=async()=>{if(busy)return;busy=1;$('test').disabled=true;results(0);$('say').textContent='Testing…';
+ for(let i=0;i<4;i++){await play(i);results(i+1)}
+ const J=judge(S.b),c=cost(S.b),p=J.filter(x=>x[0]).length;S.runs++;if(!S.first)S.first={b:{...S.b},p};
+ if(p==4&&c<=100&&(!S.best||c<cost(S.best)))S.best={...S.b};
+ if(p<4)draw(S.b,J.findIndex(x=>!x[0]),1);else draw(S.b,-1,0);
+ $('say').textContent=p==4?(c<=100?'The bridge is open! It passed all four tests for $'+c+'. '+(c==85?'That is the cheapest design that works!':'There is a cheaper design that works. Can you find it?'):'It passed every test, but it costs $'+c+'. Find a way to save $'+(c-100)+'.'):'Passed '+p+' of 4. Click a test below to see it again. Then change one part and retest.';
+ busy=0;$('test').disabled=false;save();prog()};
+
+/* cases */
+const base='<path d="M0 170Q80 150 160 168T300 160V220H0Z" fill="#fff"/>',R='#a82a24',W='#a67544',D='#5b4a47';
+const ART=[
+`<path d="M20 220V0H62V220M240 220V0H282V220" fill="#6d4526"/><path d="M45 130Q150 178 255 130V140Q150 190 45 140Z" fill="${W}"/><path d="M50 40H250L228 8H72Z" fill="${R}"/>`+[95,130,168,204].map((x,i)=>`<g transform="translate(${x} ${[144,152,152,145][i]})"><rect x="-9" y="-28" width="18" height="28" rx="7" fill="${['#ffc933','#2c6fa8','#2f6650','#a82a24'][i]}"/><circle cy="-37" r="9" fill="${['#8d5a3b','#f0c9a4','#c78d62','#f0c9a4'][i]}"/></g>`).join(''),
+base+`<g transform="translate(0 178) skewX(-20) translate(0 -178)" fill="none" stroke="${R}" stroke-width="9"><path d="M60 178V80H240V178M120 80V178M180 80V178M60 130H240"/><path d="M45 74H255" stroke="${D}" stroke-width="14"/></g><g fill="none" stroke="#2a1513" stroke-width="4"><circle cx="118" cy="176" r="17"/><circle cx="168" cy="176" r="17"/><path d="M118 176L134 150H158L168 176L146 176L134 150M158 150L155 140H166"/></g><path d="M4 50h44q14 0 14-9M0 100h30q14 0 14-9" stroke="#fff" stroke-width="6" fill="none"/>`,
+`<path d="M0 165H300V220H0Z" fill="#6f5140"/><path d="M0 165Q75 156 150 166T300 163V174H0Z" fill="#8b6a55"/><g transform="rotate(9 80 160)"><path d="M78 130V182M130 130V182M180 130V182M228 130V182" stroke="#6d4526" stroke-width="8"/><rect x="66" y="62" width="174" height="70" fill="${R}"/><rect x="86" y="72" width="134" height="32" fill="#4a0f0d"/><path d="M54 62L70 28H236L252 62Z" fill="#ffc933"/><path d="M94 62L104 28H136L132 62M172 62L170 28H202L212 62" fill="#fff"/><text x="153" y="125" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="18" fill="#fff">Snacks</text></g>`,
+base+`<path d="M60 180V84M240 180V84M112 180V108M188 180V108" stroke="${R}" stroke-width="10"/><rect x="48" y="176" width="204" height="10" fill="${W}"/><path d="M40 74L150 122L260 74V88L150 138L40 88Z" fill="${D}"/><path d="M40 74Q60 34 110 44Q150 66 190 44Q240 34 260 74L150 122Z" fill="#fff"/>`,
+`<path d="M0 150H48V220H0ZM252 150H300V220H252Z" fill="#8b6a55"/><path d="M48 190H252V220H48Z" fill="#3f8fb0"/><path d="M40 140C90 100 120 100 150 140S220 178 260 140L260 156C220 130 190 120 150 140S90 190 40 156Z" fill="${W}"/><path d="M40 140C90 100 120 100 150 140C120 150 90 190 40 156Z" fill="#c89a68"/><path d="M60 50h110q16 0 16-11M20 82h90q16 0 16-11M150 84h90q14 0 14-9" stroke="#fff" stroke-width="6" fill="none"/>`];
+function cases(){$('cases').innerHTML=CASES.map((c,i)=>`<article class="case"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[i]}</svg><div class="cb"><h3>${c.t}</h3><p>${c.s}</p>${c.q.map((q,j)=>`<div class="q" id="q${i}${j}"></div>`).join('')}</div></article>`).join('');CASES.forEach((c,i)=>c.q.forEach((_,j)=>paint(i,j)))}
+function paint(i,j){const q=CASES[i].q[j],a=S.a[i+'_'+j],d=a!=null;$('q'+i+j).innerHTML=`<b>${q[0]}</b><div class="opts">${q[1].map((o,n)=>`<button type="button" data-q="${i}_${j}_${n}" ${d?'disabled':''} class="${d?(n==q[2]?'r':n==a?'w':''):''}">${o}</button>`).join('')}</div>${d?`<p class="fb" style="background:var(${a==q[2]?'--oks':'--nos'})"><b>${a==q[2]?'Correct.':'Not quite.'}</b> ${q[3]}</p>`:''}`}
+$('cases').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const[i,j,n]=b.dataset.q.split('_').map(Number);if(S.a[i+'_'+j]!=null)return;S.a[i+'_'+j]=n;save();paint(i,j);prog()};
+
+/* progress and turn in */
+const right=()=>CASES.reduce((n,c,i)=>n+c.q.filter((q,j)=>S.a[i+'_'+j]===q[2]).length,0),filled=i=>(S.t[i]||'').trim();
+function prog(){const a=Object.keys(S.a).length,w=TX.filter(x=>filled(x[0])).length,d=a+w+(S.best?1:0);$('prog').textContent=d+' of '+(16+TX.length)+' done';$('score').textContent='Rescue cases: '+right()+' of 15 correct';
+ const L=[];if(!S.name.trim())L.push('Add your name at the top');if(!S.period.trim())L.push('Add your period at the top');if(!S.best)L.push('Part 1: pass all four tests for $100 or less');if(a<15)L.push('Part 2: '+(15-a)+' questions left');if(w<TX.length)L.push('Writing: '+(TX.length-w)+' boxes still empty');$('left').innerHTML=(L.length?L:['Everything is finished. Nice work!']).map(x=>`<li>${x}</li>`).join('')}
+function text(){const o=['STRUCTURE RESCUE','Name: '+(S.name||'(blank)'),'Period: '+(S.period||'(blank)'),'','PART 1: REBUILD THE BRIDGE','Times tested: '+S.runs];
+ if(S.first)o.push('First design: '+desc(S.first.b)+', passed '+S.first.p+' of 4');o.push('Best passing design: '+(S.best?desc(S.best):'none yet'));
+ const tx=(a,b)=>TX.slice(a,b).forEach(([i,l])=>o.push(l+':','  '+(filled(i)||'(blank)')));tx(0,2);
+ o.push('','PART 2: RESCUE CASES ('+right()+' / 15)');CASES.forEach((c,i)=>{o.push(c.t);c.q.forEach((q,j)=>{const a=S.a[i+'_'+j];o.push('  '+(a==null?'[blank]':(a==q[2]?'[correct] ':'[wrong] ')+q[1][a]))})});
+ o.push('','PART 3: MY BUILD');tx(2,5);o.push('','PART 4: MY PITCH');tx(5,11);return o.join('\n')}
+TX.forEach(([i])=>{const f=$(i);f.value=S.t[i]||'';f.oninput=()=>{S.t[i]=f.value;save();prog()}});
+for(const i of['name','period']){$(i).value=S[i];$(i).oninput=()=>{S[i]=$(i).value;save();prog()}}
+$('copy').onclick=()=>{const o=$('out'),ok=()=>$('msg').textContent='Copied. Now paste it into Google Classroom.';o.value=text();o.hidden=false;
+ const old=()=>{o.focus();o.select();let y=false;try{y=document.execCommand('copy')}catch(e){}y?ok():$('msg').textContent='Press Ctrl+C to copy the text in the box below.'};
+ try{navigator.clipboard.writeText(o.value).then(ok,old)}catch(e){old()}};
+if(window.self===window.top){$('dl').hidden=false;$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download='structure-rescue.txt';a.click()}}
+$('reset').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
+$('yes').onclick=()=>{if(busy)return;S=fresh();save();TX.forEach(([i])=>$(i).value='');$('name').value=$('period').value='';$('sure').hidden=true;$('out').hidden=true;$('msg').textContent='';start();scrollTo(0,0)};
+function start(){bench();results(0);draw(S.b,-1,0);cases();prog()}
+start();
+}
+</script></body></html>
